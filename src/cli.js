@@ -2,7 +2,7 @@ import { parseArgs } from "node:util";
 
 import { describe, isStale } from "./release.js";
 
-const DEFAULT_MAX_AGE = "30 days";
+const DEFAULT_MAX_AGE = "14 days";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
