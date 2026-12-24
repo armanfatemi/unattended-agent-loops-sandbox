@@ -10,7 +10,7 @@ permissions:
 jobs:
   spend-cap:
     name: Spend cap check
-    uses: armanfatemi/unattended-agent-loops/.github/workflows/agent-loop.yml@b05d23518e3b46eb6c59612bff084d85aaac21a5
+    uses: armanfatemi/unattended-agent-loops/.github/workflows/agent-loop.yml@1e69714f534d49a4426c106e324e534c2f97dd6b
     permissions:
       contents: read
       pull-requests: read
