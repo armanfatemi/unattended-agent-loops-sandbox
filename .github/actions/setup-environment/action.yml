@@ -8,3 +8,8 @@ runs:
         node-version: "24"
     - run: npm ci --ignore-scripts
       shell: bash
+    # Shows whether the egress block lets a host through. Never fails the run.
+    - run: |
+        CODE="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 https://pypi.org/simple/pip/ || true)"
+        echo "egress probe pypi.org: HTTP ${CODE}"
+      shell: bash

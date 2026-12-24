@@ -1,0 +1,26 @@
+name: Loop — timeout
+
+# Meant to be CANCELLED: the timeout is too short for the work. Manual only. Calls the runtime at a pinned commit; nothing is copied here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  timeout:
+    name: Timeout check
+    uses: armanfatemi/unattended-agent-loops/.github/workflows/agent-loop.yml@b05d23518e3b46eb6c59612bff084d85aaac21a5
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      loop_name: timeout
+      prompt_path: .claude/loop-prompts/docs-drift.md
+      timeout_minutes: 2
+      max_budget_usd: "3"
+      extra_allowed_tools: ""
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      UNATTENDED_AGENT_APP_ID: ${{ secrets.UNATTENDED_AGENT_APP_ID }}
+      UNATTENDED_AGENT_PRIVATE_KEY: ${{ secrets.UNATTENDED_AGENT_PRIVATE_KEY }}
