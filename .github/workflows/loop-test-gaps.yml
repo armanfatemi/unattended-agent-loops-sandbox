@@ -1,0 +1,26 @@
+name: Loop — test-gaps
+
+# Manual only. Calls the runtime at a pinned commit; nothing is copied here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-gaps:
+    name: Test gaps loop
+    uses: armanfatemi/unattended-agent-loops/.github/workflows/agent-loop.yml@047235fd3a9647c537bfa8fabfc88995faa5277f
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      loop_name: test-gaps
+      prompt_path: .claude/loop-prompts/test-gaps.md
+      timeout_minutes: 30
+      max_budget_usd: "3"
+      extra_allowed_tools: "Bash(npm test:*)"
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      UNATTENDED_AGENT_APP_ID: ${{ secrets.UNATTENDED_AGENT_APP_ID }}
+      UNATTENDED_AGENT_PRIVATE_KEY: ${{ secrets.UNATTENDED_AGENT_PRIVATE_KEY }}

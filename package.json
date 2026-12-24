@@ -1,0 +1,14 @@
+{
+  "name": "unattended-agent-loops-sandbox",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ms": "2.1.2",
+    "picocolors": "1.1.0",
+    "semver": "7.7.0"
+  }
+}
