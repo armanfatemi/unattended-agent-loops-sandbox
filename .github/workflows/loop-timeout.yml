@@ -16,8 +16,8 @@ jobs:
       pull-requests: read
     with:
       loop_name: timeout
-      prompt_path: .claude/loop-prompts/docs-drift.md
-      timeout_minutes: 2
+      prompt_path: .claude/loop-prompts/timeout.md
+      timeout_minutes: 1
       max_budget_usd: "3"
       extra_allowed_tools: ""
     secrets:
