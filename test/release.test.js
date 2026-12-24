@@ -9,6 +9,10 @@ test("latestStable returns the highest version", () => {
   assert.equal(latestStable(["1.2.0", "1.10.0", "1.9.3"]), "1.10.0");
 });
 
+test("latestStable skips prereleases", () => {
+  assert.equal(latestStable(["1.4.0", "2.0.0-beta.1"]), "1.4.0");
+});
+
 test("isStale compares the age with the limit", () => {
   assert.equal(isStale(0, "7 days", 8 * DAY), true);
   assert.equal(isStale(0, "7 days", 6 * DAY), false);

@@ -30,5 +30,5 @@ Delete ticked items whenever you like.
 
 ## Gaps
 
-- [ ] **latest-stable-skips-prereleases** `src/release.js`: when the highest version in the list is a prerelease (for example `2.0.0-beta.1` next to `1.4.0`), `latestStable` returns the highest version that is not a prerelease (`1.4.0`).
+- [x] **latest-stable-skips-prereleases** `src/release.js`: when the highest version in the list is a prerelease (for example `2.0.0-beta.1` next to `1.4.0`), `latestStable` returns the highest version that is not a prerelease (`1.4.0`).
 - [ ] **is-stale-rejects-bad-duration** `src/release.js`: when `maxAge` is a string that is not a duration (for example `"soon"`), `isStale` throws a `TypeError` whose message contains that string.
