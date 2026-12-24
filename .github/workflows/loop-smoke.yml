@@ -20,7 +20,4 @@ jobs:
       timeout_minutes: 30
       max_budget_usd: "3"
       extra_allowed_tools: ""
-    secrets:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      UNATTENDED_AGENT_APP_ID: ${{ secrets.UNATTENDED_AGENT_APP_ID }}
-      UNATTENDED_AGENT_PRIVATE_KEY: ${{ secrets.UNATTENDED_AGENT_PRIVATE_KEY }}
+    secrets: inherit
